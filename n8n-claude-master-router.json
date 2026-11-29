@@ -1,0 +1,38 @@
+{
+  "name": "n8n Claude Master Router Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mcp-router",
+        "options": {}
+      },
+      "name": "Webhook Router",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{ json: { status: 'routed', payload: $json } }];"
+      },
+      "name": "Claude Routing Logic",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Router": {
+      "main": [
+        [
+          {
+            "node": "Claude Routing Logic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
