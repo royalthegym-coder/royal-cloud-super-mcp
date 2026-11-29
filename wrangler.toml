@@ -1,0 +1,8 @@
+name = "royal-cloud-super-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[kv_namespaces]]
+binding = "CLOUD_MEMORY"
+id = "8144f055a0054f2899f5c078c1b1776c"
